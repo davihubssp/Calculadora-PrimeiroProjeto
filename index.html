@@ -1,0 +1,143 @@
+<!DOCTYPE html> 
+<html lang="pt-br">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title> <!--Nome que aparece la encima-->
+    
+    <!--Aqui começa o CSS3-->
+    <style>
+        *{
+            margin: 0; 
+            padding: 0; 
+            /* Isso é pra tirar as bordinhas */
+        }
+        .fundo{
+         
+            background-image: linear-gradient(black, red); /* Fundo */
+            height: 100vh; /* Aqui eu estou falando pra ele completar totalmente o fundo */
+            color: white; /* Cor das letras */
+            font-family: Arial, Helvetica, sans-serif; /* Fonte das letras */
+            text-align: center /* Isso é pra centralizar os textos */
+        }
+        .Calculadora{
+        position: absolute; 
+        top: 50%; /* Joga pro meio */
+        left: 50%; /* Joga pro meio */
+        transform: translate(-50%, -50%);
+        border-radius: 15px; /* Aqui e as bordas da calculadora */
+        padding: 15px;  /* Tira as bordas */
+        background-color: rgba(0, 0, 0, 0.8) /* Fundo da calculadora com opacidade */
+        }
+        .botao{
+            width: 50px; /* Altura dos botões */
+            height: 50px; /* Largura dos botões */
+            font-size: 20px;
+            cursor: pointer;
+            background-color: rgb(31, 31, 31); /* Cor do fundo dos botões */
+            border: none; /* Tira as bordas dos botões */
+            color: white; /* Cores dos botões */
+            margin: 3px; /* Margin do fundo da calculadora ate os botões */
+        }
+        .botao:hover{
+            background-color: black; /* Aqui se o mouse passar encima dos botões ele fica essa cor */ 
+        }
+        #resultado{
+            background-color: rgba(105,105,105, 0.8); /* Cor de fundo de onde sai o Calculo */
+            width: 206px; /* Largura do paragrafo de onde sai o calculo */
+            height: 30px; /* Altura do paragrafo de onde sai o calculo */
+            margin: 5px;  
+            font-size: 25px; 
+            text-align: right;
+            padding: 8px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="fundo">
+    <h1>BARXETA</h1> <!--Titulo importante-->
+    <div class="Calculadora"> 
+    <h1>Calculadora</h1> <!--Titulo importante-->
+    <p id="resultado"></p> <!--Aqui e onde aparece o Calculo-->
+
+    <!--Aqui começa uma tabela com botões-->
+    <!--Tr é as linhas e Td é os numeros que aparecem dentro dos botões-->
+    <table>
+        <tr>
+            <!--Os button com class botao serve pra criar varios botões e "AGRUPAR" pra ficar mais facil de editar no CSS-->
+            <!--Os onclick é pra quando clicar nele chamar a função que estou solicitando como: Numero, Limpar e etc...-->
+            <td><button class="botao" onclick="clean()">C</button></td>
+            <td><button class="botao" onclick="back()"><</button></td>
+            <td><button class="botao" onclick="insert('/')">/</button></td>
+            <td><button class="botao" onclick="insert('*')">X</button></td>
+        </tr>
+        <tr>
+            <td><button class="botao" onclick="insert('7')">7</button></td>
+            <td><button class="botao" onclick="insert('8')">8</button></td>
+            <td><button class="botao" onclick="insert('9')">9</button></td>
+            <td><button class="botao" onclick="insert('-')">-</button></td>
+        </tr>
+        <tr>
+            <td><button class="botao" onclick="insert('4')">4</button></td>
+            <td><button class="botao" onclick="insert('5')">5</button></td>
+            <td><button class="botao" onclick="insert('6')">6</button></td>
+            <td><button class="botao" onclick="insert('+')">+</button></td>
+        </tr>
+        <tr>
+            <td><button class="botao" onclick="insert('1')">1</button></td>
+            <td><button class="botao" onclick="insert('2')">2</button></td>
+            <td><button class="botao" onclick="insert('3')">3</button></td>
+            <td rowspan="2"><button class="botao"onclick=calcular() style="height: 106px;">=</button></td>
+        </tr>
+        <tr>
+            <td colspan="2"><button class="botao" style="width: 106px;" onclick="insert('0')">0</button></td>
+            <td><button class="botao" onclick="insert('.')">.</button></td>
+
+        </tr>
+    </table>
+    </div>
+    </div>
+    <!--Aqui começa o JavaScript-->
+    <script>
+        // Esta função serve para colocar os números no visor
+        function insert(num)
+        {
+            // Aqui o robô lê o que já está escrito no visor
+            var numero = document.getElementById('resultado') .innerHTML;
+            // E aqui ele "gruda" o novo número que você clicou ao final
+            document.getElementById('resultado') .innerHTML = numero + num
+        }
+        // Esta função limpa tudo o que estiver no visor
+        function clean()
+        {
+            // Ele diz que o conteúdo do visor agora é nada ("")
+            document.getElementById('resultado') .innerHTML = "";
+        }
+        function back()
+        {
+            // Pega o que está escrito no visor
+            var resultado = document.getElementById('resultado').innerHTML;
+            // Apaga o último caractere (é como o botão "backspace")
+            document.getElementById('resultado').innerHTML = resultado.substring(0, resultado.length -1)
+         }
+         // O robô mais inteligente: faz as contas matemáticas
+        function calcular()
+        {
+            var resultado = document.getElementById('resultado').innerHTML;
+            // Se houver alguma conta no visor...
+            if(resultado)
+        {
+            // O comando eval resolve a conta (ex: transforma "2+2" em 4)
+            document.getElementById('resultado').innerHTML = eval(resultado);
+        }
+        else
+        {
+            // Se o visor estiver vazio e você apertar "=", ele avisa
+            document.getElementById('resultado').innerHTML = Error(resultado); 
+        }
+        }
+    </script>
+</body>
+</html>
